@@ -1,0 +1,14 @@
+title: Recon Commands
+id: 1a19f5a0-0f7a-4f2f-9d3a-1e2b3c4d5e6f
+status: test
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_net:
+    Image|endswith: '\net.exe'
+  selection_ipconfig:
+    Image|endswith: '\ipconfig.exe'
+  selection_systeminfo:
+    Image|endswith: '\systeminfo.exe'
+  condition: 1 of selection_*

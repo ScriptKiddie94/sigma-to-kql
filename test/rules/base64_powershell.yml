@@ -1,0 +1,12 @@
+title: Encoded IEX Download Cradle
+id: c1a2b3d4-e5f6-7890-1234-567890abcdef
+status: test
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_single:
+    CommandLine|base64offset|contains: 'IEX'
+  selection_plain:
+    CommandLine|base64: 'whoami /priv'
+  condition: selection_single or selection_plain
